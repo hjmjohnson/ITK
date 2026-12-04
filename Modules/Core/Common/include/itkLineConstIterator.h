@@ -18,6 +18,5 @@
 #ifndef itkLineConstIterator_h
 #define itkLineConstIterator_h
 
-#include "itkLineIterator.h"
 
 #endif

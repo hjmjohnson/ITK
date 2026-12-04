@@ -20,9 +20,7 @@
 
 #include "itkImageSource.h"
 #include "itkConceptChecking.h"
-#include "itkHistogram.h"
 #include "itkImageRegionIteratorWithIndex.h"
-#include "itkSimpleDataObjectDecorator.h"
 
 namespace itk
 {

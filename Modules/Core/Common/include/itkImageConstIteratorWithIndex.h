@@ -18,6 +18,5 @@
 #ifndef itkImageConstIteratorWithIndex_h
 #define itkImageConstIteratorWithIndex_h
 
-#include "itkImageIteratorWithIndex.h"
 
 #endif

@@ -18,10 +18,7 @@
 #ifndef itkVectorNeighborhoodInnerProduct_h
 #define itkVectorNeighborhoodInnerProduct_h
 
-#include "itkNeighborhoodIterator.h"
 #include "itkVector.h"
-#include "itkConstSliceIterator.h"
-#include "itkImageBoundaryCondition.h"
 
 namespace itk
 {

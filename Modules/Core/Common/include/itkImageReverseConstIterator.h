@@ -18,6 +18,5 @@
 #ifndef itkImageReverseConstIterator_h
 #define itkImageReverseConstIterator_h
 
-#include "itkImageReverseIterator.h"
 
 #endif

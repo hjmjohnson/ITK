@@ -18,6 +18,5 @@
 #ifndef itkImageRegionReverseConstIterator_h
 #define itkImageRegionReverseConstIterator_h
 
-#include "itkImageRegionReverseIterator.h"
 
 #endif

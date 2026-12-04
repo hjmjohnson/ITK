@@ -18,6 +18,5 @@
 #ifndef itkFrequencyFFTLayoutImageRegionConstIteratorWithIndex_h
 #define itkFrequencyFFTLayoutImageRegionConstIteratorWithIndex_h
 
-#include "itkFrequencyFFTLayoutImageRegionIteratorWithIndex.h"
 
 #endif
