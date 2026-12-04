@@ -18,6 +18,7 @@
 #include "itkMRCHeaderObject.h"
 #include "itkMRCImageIOPrivate.h"
 #include "itkByteSwapper.h"
+#include <cstring>
 
 
 namespace itk

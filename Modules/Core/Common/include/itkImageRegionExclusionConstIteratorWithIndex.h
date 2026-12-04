@@ -18,5 +18,6 @@
 #ifndef itkImageRegionExclusionConstIteratorWithIndex_h
 #define itkImageRegionExclusionConstIteratorWithIndex_h
 
+#include "itkImageRegionExclusionIteratorWithIndex.h"
 
 #endif

@@ -19,6 +19,7 @@
 #define itkVectorNeighborhoodInnerProduct_h
 
 #include "itkVector.h"
+#include "itkConstNeighborhoodIterator.h"
 
 namespace itk
 {

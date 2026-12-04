@@ -18,5 +18,6 @@
 #ifndef itkFrequencyImageRegionConstIteratorWithIndex_h
 #define itkFrequencyImageRegionConstIteratorWithIndex_h
 
+#include "itkFrequencyImageRegionIteratorWithIndex.h"
 
 #endif

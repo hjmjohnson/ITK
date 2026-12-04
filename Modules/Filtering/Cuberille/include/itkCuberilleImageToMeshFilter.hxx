@@ -22,6 +22,7 @@
 #include "itkMath.h"
 #include "itkNumericTraits.h"
 #include <itkConnectedComponentImageFilter.h>
+#include "itkConnectedComponentAlgorithm.h"
 #include <array>
 #include <utility>
 #include <bitset>
