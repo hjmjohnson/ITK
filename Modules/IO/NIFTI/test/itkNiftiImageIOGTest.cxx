@@ -26,6 +26,9 @@
 
 #include <array>
 #include <cmath>
+#include <cstdint>
+#include <filesystem>
+#include <fstream>
 #include <limits>
 #include <string>
 
@@ -376,4 +379,55 @@ TEST(NiftiImageIO, ZeroNonFinitePixelsOverwritesNonFiniteValues)
   {
     EXPECT_EQ(it.Get(), 0.0f) << "opting in should overwrite every non-finite value";
   }
+}
+
+TEST(NiftiImageIO, ReadingTruncatedFileThrows)
+{
+  using ImageType = itk::Image<short, 3>;
+  auto image = ImageType::New();
+  image->SetRegions(ImageType::SizeType::Filled(32));
+  image->Allocate();
+  // Values that compress poorly, so that half of the compressed file still holds the header.
+  unsigned int value = 1;
+  for (itk::ImageRegionIterator<ImageType> it(image, image->GetBufferedRegion()); !it.IsAtEnd(); ++it)
+  {
+    value = (value * 75) % 65537;
+    it.Set(static_cast<short>(value % 32749));
+  }
+
+  for (const std::string name : { "truncated.nii", "truncated_compressed.nii.gz" })
+  {
+    const std::string path = OutputPath(name);
+    WriteWithRescale(image.GetPointer(), path, 1.0, 0.0);
+    ReadVectorImage<ImageType>(path);
+
+    std::filesystem::resize_file(path, std::filesystem::file_size(path) / 2);
+    auto reader = itk::ImageFileReader<ImageType>::New();
+    reader->SetImageIO(itk::NiftiImageIO::New());
+    reader->SetFileName(path);
+    EXPECT_THROW(reader->Update(), itk::ExceptionObject) << path;
+  }
+}
+
+TEST(NiftiImageIO, HeaderWithOverflowingVoxelCountThrows)
+{
+  auto image = itk::Image<short, 3>::New();
+  image->SetRegions(itk::Size<3>::Filled(8));
+  image->Allocate(true);
+  const std::string path = OutputPath("overflowing_voxel_count.nii");
+  WriteWithRescale(image.GetPointer(), path, 1.0, 0.0);
+
+  // The product of these sizes is 418 modulo 2^64.
+  constexpr std::array<int16_t, 6> dim{ 5, 3338, 5821, 5971, 7621, 20863 };
+  constexpr std::streamoff         dimOffset = 40;
+  {
+    std::fstream file(path, std::ios::in | std::ios::out | std::ios::binary);
+    file.seekp(dimOffset);
+    file.write(reinterpret_cast<const char *>(dim.data()), sizeof(dim));
+    ASSERT_TRUE(file.good());
+  }
+
+  auto io = itk::NiftiImageIO::New();
+  io->SetFileName(path);
+  EXPECT_THROW(io->ReadImageInformation(), itk::ExceptionObject);
 }
